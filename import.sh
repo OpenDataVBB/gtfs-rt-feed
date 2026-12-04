@@ -39,5 +39,7 @@ if [ "${1:-}" = '--docker' ]; then
 		ghcr.io/mobidata-bw/postgis-gtfs-importer:v7
 else
 	# run PostGIS GTFS importer locally
-	./postgis-gtfs-importer/importer.js
+	env \
+		PATH="$PWD/postgis-gtfs-importer/node_modules/.bin:$PATH" \
+		./postgis-gtfs-importer/importer.js
 fi
